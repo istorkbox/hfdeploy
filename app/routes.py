@@ -20,7 +20,11 @@ templates = Jinja2Templates(directory="app/templates")
 # Web Interface Routes
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={},
+    )
 
 
 @app.post("/web/deploy")
@@ -69,11 +73,14 @@ async def deploy_status_page(request: Request, task_id: str):
     if not status:
         raise HTTPException(status_code=404, detail="Task not found")
 
-    return templates.TemplateResponse("deploy_status.html", {
-        "request": request,
-        "task_id": task_id,
-        "status": status.status
-    })
+    return templates.TemplateResponse(
+        request=request,
+        name="deploy_status.html",
+        context={
+            "task_id": task_id,
+            "status": status.status,
+        },
+    )
 
 
 # API Routes
