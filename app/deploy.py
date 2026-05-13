@@ -4,7 +4,10 @@ from pathlib import Path
 from typing import Dict
 import git
 from huggingface_hub import HfApi
-from huggingface_hub.errors import HfHubHTTPError
+try:
+    from huggingface_hub.utils import HfHubHTTPError
+except ImportError:  # 兼容部分旧/新版本导入路径差异
+    from huggingface_hub.errors import HfHubHTTPError
 from .exceptions import (
     DockerfileMissingError,
     RepoCloneError,
